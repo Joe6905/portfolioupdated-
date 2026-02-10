@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joe Portfolio | _j0e_Mj</title>
+    <link rel="icon" href="https://i.ibb.co/ccqCJcD/l-1.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #00ff22;
+            --hacker-yellow: #fbff00;
+            --bg-dark: #000000;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .mono { font-family: 'Fira Code', monospace; }
+        .heading-tech { font-family: 'Orbitron', sans-serif; }
+        
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #111; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--hacker-yellow); }
+
+        .matrix-glow {
+            text-shadow: 0 0 15px rgba(0, 255, 34, 0.8), 0 0 30px rgba(0, 255, 34, 0.4);
+        }
+        .yellow-glow {
+            text-shadow: 0 0 15px rgba(251, 255, 0, 0.8), 0 0 30px rgba(251, 255, 0, 0.4);
+        }
+        
+        section { scroll-margin-top: 80px; }
+        
+        /* User Specific Project Styles */
+        .projects-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .project-card {
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 34, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            width: 340px;
+            height: 520px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--hacker-yellow), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .project-card:hover::after {
+            transform: translateX(100%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--hacker-yellow);
+            box-shadow: 0 0 30px rgba(251, 255, 0, 0.15);
+        }
+
+        .project-card img {
+            height: 180px;
+            width: 100%;
+            display: block;
+            border: 1px solid rgba(0, 255, 34, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.6);
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover img {
+            filter: grayscale(0.5) brightness(1);
+            border-color: var(--hacker-yellow);
+        }
+
+        .project-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .project-info h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--neon-green);
+            letter-spacing: -0.025em;
+        }
+
+        .project-card:hover .project-info h2 {
+            color: var(--hacker-yellow);
+        }
+
+        .project-info p {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .languages {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .languages span {
+            font-size: 10px;
+            background: rgba(0, 255, 34, 0.05);
+            border: 1px solid rgba(0, 255, 34, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--neon-green);
+            opacity: 0.7;
+        }
+
+        .project-link {
+            width: 100%;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            background: var(--neon-green);
+            color: #000;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover .project-link {
+            background: var(--hacker-yellow);
+            box-shadow: 0 0 20px var(--hacker-yellow);
+        }
+
+        .project-link:hover {
+            transform: scale(0.98);
+        }
+
+        /* Skills Styling */
+        .skill-node {
+            background: rgba(5, 5, 5, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+        .skill-node:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "three": "https://esm.sh/three@^0.174.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
